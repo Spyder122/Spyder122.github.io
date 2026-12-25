@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshal Mhaske — Developer Portfolio</title>
+<meta name="description" content="Developer portfolio of Harshal Mhaske (Spyder122): CAD/design engineering student in Maharashtra, India, building web apps. Creator of the Fitness Tracker web app.">
+<style>
+  :root{
+    --bg:#07070c;
+    --text:#f2f4f8;
+    --muted:#a7adbb;
+    --line:rgba(255,255,255,.14);
+    --green:#2ee66b;
+    --teal:#14c8c8;
+    --coral:#ff6b6b;
+    --amber:#ffb020;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(20,200,200,.20), transparent 60%),
+      radial-gradient(800px 480px at -10% 30%, rgba(46,230,107,.14), transparent 60%),
+      radial-gradient(700px 500px at 110% 85%, rgba(255,107,107,.12), transparent 60%),
+      var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 72px}
+
+  header.site{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(18px) saturate(1.5);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);
+    background:rgba(9,9,14,.62);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{max-width:980px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.02em;color:var(--text);text-decoration:none}
+  .brand span{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--text)}
+
+  .hero{padding:72px 0 40px}
+  .eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin:0 0 12px}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:0 0 14px}
+  h1 .grad{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:44rem;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;
+    border:1px solid var(--line);color:var(--text);
+    background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+    backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--green),var(--teal));color:#04150c;border:none}
+  .btn:hover{filter:brightness(1.12)}
+
+  section{margin-top:56px}
+  h2{font-size:1.6rem;margin:0 0 18px}
+  h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;
+    background:linear-gradient(90deg,var(--green),var(--teal),var(--coral))}
+  .card{
+    border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(22,22,30,.52) 38%,rgba(10,10,16,.62));
+    backdrop-filter:blur(18px) saturate(1.5) brightness(1.08);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(1.08);
+    box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16);
+    padding:28px;
+  }
+  .card p{color:var(--muted);margin:0 0 14px}
+  .card p:last-child{margin-bottom:0}
+  .card strong{color:var(--text)}
+
+  .project-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .project-head h3{font-size:1.45rem;margin:0}
+  .badge{
+    font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;color:#04150c;
+    background:linear-gradient(90deg,var(--green),var(--teal));
+  }
+  .features{margin:16px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+  .features li{color:var(--muted);padding-left:22px;position:relative}
+  .features li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--teal))}
+  .features li:nth-child(3n)::before{background:linear-gradient(135deg,var(--coral),var(--amber))}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+  .tag{font-size:.85rem;padding:5px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
+    background:rgba(255,255,255,.05)}
+  .project-links{display:flex;gap:12px;flex-wrap:wrap}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .skill h3{margin:0 0 8px;font-size:1.05rem}
+  .skill p{font-size:.95rem}
+  .skill .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:baseline}
+  .d-green{background:var(--green)} .d-teal{background:var(--teal)}
+  .d-coral{background:var(--coral)} .d-amber{background:var(--amber)}
+
+  .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .contact-list li{color:var(--muted)}
+  .contact-list a{font-weight:600;text-decoration:none}
+  .contact-list a:hover{text-decoration:underline}
+
+  footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .card,.btn,header.site{background:rgba(18,18,26,.94)}
+  }
+  @media (max-width:640px){
+    .hero{padding:48px 0 28px}
+    .card{padding:22px}
+    section{margin-top:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#top">Spyder<span>122</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <p class="eyebrow">Developer Portfolio</p>
+    <h1>Hi, I’m <span class="grad">Harshal Mhaske</span></h1>
+    <p class="role">Student in Maharashtra, India, interested in CAD/design engineering — and building web apps on the side. I design, build and ship small software projects, like the Fitness Tracker below.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View my project</a>
+      <a class="btn" href="https://github.com/Spyder122" rel="noopener">GitHub profile</a>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <div class="card">
+      <p>I’m a student pursuing a bachelor’s degree in Maharashtra, India. My main interests are <strong>CAD and design engineering</strong> — drafting, 3D design and how things are made — and I’m actively looking at trainee-level roles in that space.</p>
+      <p>Alongside that, I build <strong>web applications</strong>. I enjoy taking an idea from a rough sketch to a working product people can actually use: planning the interface, writing the code, wiring up accounts and a database, and deploying it on the open web.</p>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <article class="card">
+      <div class="project-head">
+        <h3>Fitness Tracker</h3>
+        <span class="badge">Live web app</span>
+      </div>
+      <p>A full-featured fitness and nutrition tracking web app — built as a single-page application with real user accounts, so each person’s diary is private and syncs across their phone and laptop.</p>
+      <ul class="features">
+        <li>Account system with Supabase Auth and Postgres row-level security — users only ever see their own data</li>
+        <li>Per-user synced food diary with previous-day browsing and editing</li>
+        <li>India-focused food database of 137 foods, with serving units (roti, katori, scoop) or grams entry and live macro preview</li>
+        <li>Profile-based onboarding that calculates calorie and macro goals</li>
+        <li>Circular macro rings, weekly progress charts and weight trend</li>
+        <li>Logging streaks and meal / water / weigh-in reminders</li>
+        <li>Barcode lookup for packaged foods</li>
+        <li>Responsive design — sidebar layout on desktop, bottom-tab app UI on phones</li>
+        <li>Built-in auto-update check so users always run the latest version</li>
+      </ul>
+      <div class="tags" aria-label="Technologies used">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Supabase (Postgres + Auth)</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="project-links">
+        <a class="btn primary" href="https://spyder122.github.io/Fitness-Tracker/" rel="noopener">Open live app</a>
+        <a class="btn" href="https://github.com/Spyder122/Fitness-Tracker" rel="noopener">View source code</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <div class="skills">
+      <div class="card skill">
+        <h3><span class="dot d-green" aria-hidden="true"></span>CAD &amp; Design</h3>
+        <p>Interest and trainee-level focus in CAD/design engineering, including AutoCAD drafting and 3D design concepts.</p>
+      </div>
+      <div class="card skill">
+        <h3><span class="dot d-teal" aria-hidden="true"></span>Web Development</h3>
+        <p>Building responsive single-page web apps with HTML, CSS and JavaScript — interfaces, state, charts and mobile layouts.</p>
+      </div>
+      <div class="card skill">
+        <h3><span class="dot d-coral" aria-hidden="true"></span>Backend &amp; Data</h3>
+        <p>Supabase for authentication and Postgres storage, with row-level security policies for per-user data.</p>
+      </div>
+      <div class="card skill">
+        <h3><span class="dot d-amber" aria-hidden="true"></span>Tools &amp; Deployment</h3>
+        <p>Git and GitHub for version control, GitHub Pages for hosting and shipping updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <div class="card">
+      <ul class="contact-list">
+        <li>GitHub: <a href="https://github.com/Spyder122" rel="noopener">github.com/Spyder122</a></li>
+        <li>Email: <a href="mailto:harshalmhaske5611@gmail.com">harshalmhaske5611@gmail.com</a></li>
+        <li>Location: Maharashtra, India</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>© Harshal Mhaske</span>
+    <span>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</span>
+  </footer>
+
+</main>
+</body>
+</html>
